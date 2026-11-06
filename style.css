@@ -124,6 +124,26 @@ body {
   line-height: 0;
   z-index: 999;
   display: block;
+  overflow: visible;
+}
+
+/* See-through circle around the dot: part of the button, so it is also the click area */
+.side-button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.1);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.side-button:hover::before {
+  opacity: 1;
 }
 
 .left-button {
