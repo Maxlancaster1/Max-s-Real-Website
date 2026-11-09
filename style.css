@@ -39,6 +39,7 @@ body {
   align-items: center;
   justify-content: center;
   flex-direction: column;
+  position: relative; /* anchors the mute/unmute button */
 }
 
 /* media */
@@ -81,6 +82,38 @@ body {
   letter-spacing: 0.05em;
   font-weight: 400;
   text-align: center;
+}
+
+/* mute / unmute: plain text, placed by script.js above the video's top-right corner */
+.sound-button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  color: #9a9a9a;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.sound-button:hover {
+  color: #222;
+}
+
+.sound-icon {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* NAV */
@@ -342,6 +375,10 @@ margin-top: -30px !important;
     margin-top: 15px !important;
     font-size: 10px !important;
     text-align: center !important;
+  }
+
+  .sound-button {
+    font-size: 13px !important;
   }
 
   /* 5. IMAGE ROW (The 3-image slide) */

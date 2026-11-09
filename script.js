@@ -33,7 +33,7 @@ function showSlide(index) {
     activeVideo.play();
   }
 
-  positionDots();
+  layoutControls();
 }
 
 /* Move a dot outwards only when the current image would reach it */
@@ -70,17 +70,72 @@ function positionDots() {
   }
 }
 
-window.addEventListener("resize", positionDots);
+window.addEventListener("resize", layoutControls);
 document.querySelectorAll(".slide img").forEach((img) => {
-  img.addEventListener("load", positionDots);
+  img.addEventListener("load", layoutControls);
 });
 document.querySelectorAll(".slide video").forEach((video) => {
-  video.addEventListener("loadedmetadata", positionDots);
+  video.addEventListener("loadedmetadata", layoutControls);
 });
 
-document.querySelectorAll('video').forEach(video => {
-  video.muted = false;
+/* SOUND: videos start muted (browsers block autoplay with sound); one setting for every video */
+const SOUND_BUTTON_GAP = 10;
+let soundOn = false;
+
+// Speaker icon showing the current state (crossed out while muted), then the action as text
+const SPEAKER = '<path d="M11 5 6 9H2v6h4l5 4V5z"/>';
+const SOUND_WAVES = '<path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>';
+const SOUND_CROSS = '<path d="m16 9 6 6"/><path d="m22 9-6 6"/>';
+
+function soundButtonContent(on) {
+  const icon =
+    '<svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true">' +
+    SPEAKER + (on ? SOUND_WAVES : SOUND_CROSS) +
+    "</svg>";
+  return icon + "<span>" + (on ? "mute" : "unmute") + "</span>";
+}
+
+function setSound(on) {
+  soundOn = on;
+  document.querySelectorAll(".slide video").forEach((video) => {
+    video.muted = !on;
+  });
+  document.querySelectorAll(".sound-button").forEach((button) => {
+    button.innerHTML = soundButtonContent(on);
+  });
+}
+
+// Also called by clicking a video (onclick in the HTML)
+function toggleVideoSound() {
+  setSound(!soundOn);
+}
+
+document.querySelectorAll(".slide video").forEach((video) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "sound-button";
+  button.innerHTML = soundButtonContent(false);
+  button.addEventListener("click", toggleVideoSound);
+  video.parentElement.appendChild(button);
 });
+
+// Sit just above the video's top-right corner
+function positionSoundButton() {
+  const activeSlide = document.querySelector(".slide.active");
+  const button = activeSlide && activeSlide.querySelector(".sound-button");
+  const video = activeSlide && activeSlide.querySelector("video");
+  if (!button || !video) return;
+
+  const box = button.parentElement.getBoundingClientRect();
+  const videoRect = video.getBoundingClientRect();
+  button.style.top = (videoRect.top - box.top - button.offsetHeight - SOUND_BUTTON_GAP) + "px";
+  button.style.right = (box.right - videoRect.right) + "px";
+}
+
+function layoutControls() {
+  positionDots();
+  positionSoundButton();
+}
 
 function nextSlide() {
   showSlide(currentSlide + 1);
