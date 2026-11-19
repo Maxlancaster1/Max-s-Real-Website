@@ -146,10 +146,8 @@ body {
   position: fixed;
   top: 50%;
   transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  min-width: 12px;
-  min-height: 12px;
+  width: 24px;
+  height: 24px;
   background: #000;
   border-radius: 50%;
   border: none;
@@ -157,34 +155,15 @@ body {
   line-height: 0;
   z-index: 999;
   display: block;
-  overflow: visible;
 }
 
-/* See-through circle around the dot: part of the button, so it is also the click area */
-.side-button::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.1);
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-
-.side-button:hover::before {
-  opacity: 1;
-}
-
+/* Centres stay where the old 12px dots were (-484px and +496px from the middle) */
 .left-button {
-  left: calc(50% - 490px);
+  left: calc(50% - 496px);
 }
 
 .right-button {
-  left: calc(50% + 490px);
+  left: calc(50% + 484px);
 }
 
 
