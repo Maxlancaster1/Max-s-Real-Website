@@ -146,8 +146,8 @@ body {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 8.5px;
-  height: 8.5px;
+  width: 16px;
+  height: 16px;
   background: #000;
   border-radius: 50%;
   border: none;
@@ -161,17 +161,17 @@ body {
 .side-button::before {
   content: "";
   position: absolute;
-  inset: -21px;
+  inset: -17px;
   border-radius: 50%;
 }
 
 /* Centres stay where the old 12px dots were (-484px and +496px from the middle) */
 .left-button {
-  left: calc(50% - 488.25px);
+  left: calc(50% - 492px);
 }
 
 .right-button {
-  left: calc(50% + 491.75px);
+  left: calc(50% + 488px);
 }
 
 
