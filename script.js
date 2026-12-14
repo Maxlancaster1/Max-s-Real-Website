@@ -58,15 +58,18 @@ function positionDots() {
   const leftRect = leftDot.getBoundingClientRect();
   const rightRect = rightDot.getBoundingClientRect();
 
+  const wrap = leftDot.offsetParent;
+  const wrapLeft = wrap ? wrap.getBoundingClientRect().left : 0;
+
   if (leftRect.right > mediaLeft - DOT_GAP) {
-    const x = mediaLeft - DOT_GAP - leftRect.width;
-    leftDot.style.left = Math.max(DOT_EDGE_MARGIN, x) + "px";
+    const x = Math.max(DOT_EDGE_MARGIN, mediaLeft - DOT_GAP - leftRect.width);
+    leftDot.style.left = (x - wrapLeft) + "px";
   }
 
   if (rightRect.left < mediaRight + DOT_GAP) {
-    const x = mediaRight + DOT_GAP;
     const maxX = window.innerWidth - DOT_EDGE_MARGIN - rightRect.width;
-    rightDot.style.left = Math.min(maxX, x) + "px";
+    const x = Math.min(maxX, mediaRight + DOT_GAP);
+    rightDot.style.left = (x - wrapLeft) + "px";
   }
 }
 

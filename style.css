@@ -143,11 +143,11 @@ body {
 
 /* SCROLLER BUTTONS — OPTION 2 */
 .side-button {
-  position: fixed;
+  position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 24px;
-  height: 24px;
+  width: 17px;
+  height: 17px;
   background: #000;
   border-radius: 50%;
   border: none;
@@ -157,13 +157,21 @@ body {
   display: block;
 }
 
+/* Invisible expanded hit area around each dot so it's easier to hover & click (~51px total) */
+.side-button::before {
+  content: "";
+  position: absolute;
+  inset: -17px;
+  border-radius: 50%;
+}
+
 /* Centres stay where the old 12px dots were (-484px and +496px from the middle) */
 .left-button {
-  left: calc(50% - 496px);
+  left: calc(50% - 492.5px);
 }
 
 .right-button {
-  left: calc(50% + 484px);
+  left: calc(50% + 487.5px);
 }
 
 
