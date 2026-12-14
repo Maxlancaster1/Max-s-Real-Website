@@ -146,8 +146,8 @@ body {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 17px;
-  height: 17px;
+  width: 8.5px;
+  height: 8.5px;
   background: #000;
   border-radius: 50%;
   border: none;
@@ -157,21 +157,21 @@ body {
   display: block;
 }
 
-/* Invisible expanded hit area around each dot so it's easier to hover & click (~51px total) */
+/* Invisible expanded hit area around each dot so it's easier to hover & click (~50px total) */
 .side-button::before {
   content: "";
   position: absolute;
-  inset: -17px;
+  inset: -21px;
   border-radius: 50%;
 }
 
 /* Centres stay where the old 12px dots were (-484px and +496px from the middle) */
 .left-button {
-  left: calc(50% - 492.5px);
+  left: calc(50% - 488.25px);
 }
 
 .right-button {
-  left: calc(50% + 487.5px);
+  left: calc(50% + 491.75px);
 }
 
 
